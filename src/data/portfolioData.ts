@@ -237,18 +237,17 @@ export const drawerScriptsData: DrawerScript[] = [
     pitchImages: ['/pitches/notte-insonne/01.jpg','/pitches/notte-insonne/02.jpg','/pitches/notte-insonne/03.jpg','/pitches/notte-insonne/04.jpg','/pitches/notte-insonne/05.jpg','/pitches/notte-insonne/06.jpg','/pitches/notte-insonne/07.jpg','/pitches/notte-insonne/08.jpg','/pitches/notte-insonne/09.jpg']
   },
   {
-    id: "ortigia-island",
-    title: "Ortigia Island",
-    year: "2024",
+    // Hidden card: keep only what the filters need, no project details.
+    id: "lungometraggio-inedito",
+    hidden: true,
+    title: "Lungometraggio inedito",
+    year: "",
     type: "Lungometraggio",
     category: "Lungometraggio",
     status: "In cerca di una produzione",
-    genre: ["Comedy-drama"],
-    logline: "Seguire ostinatamente le proprie ambizioni o adattarsi alle circostanze?",
-    sinossi: "Alessandro, chiamato Alex “Bella Vita”, è un giovane disoccupato che vive con la madre a Ortigia, un'isola di Siracusa affascinante ma con poche opportunità. Attratto dalla vita notturna sogna di organizzare un grande festival musicale sull'isola, con la speranza di dare vita a un evento unico che attragga ragazzi e turisti. La madre, Carmela, esasperata dal suo comportamento immaturo, rinuncia alla buona uscita del defunto marito per garantirgli un posto in azienda. Tuttavia, Alex non si presenta al colloquio, scatenando così l'ira di Carmela che decide di cacciarlo di casa. Alex si rifugia nell'organizzazione del festival, vedendolo come un'occasione di riscatto personale. Le sfide finanziarie e logistiche, però, mettono a dura prova la sua determinazione. La linea tra ambizione e ossessione diventa sempre più sottile, costringendo Alex a confrontarsi con i suoi demoni interiori per capire cosa conta davvero nella vita.",
-    runtime: "120 minuti",
-    scriptStage: "Stesura Definitiva",
-    coverImage: "/ortigia-island-poster.png"
+    genre: [],
+    logline: "",
+    sinossi: ""
   },
   {
     id: "luce-blu",

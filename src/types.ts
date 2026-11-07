@@ -47,6 +47,7 @@ export interface DrawerScript {
   coverImage?: string;
   runtime?: string;
   scriptStage?: string;
+  hidden?: boolean;
 }
 
 export interface GalleryPhoto {

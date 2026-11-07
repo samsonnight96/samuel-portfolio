@@ -149,7 +149,41 @@ export const DrawerProjectsSection: React.FC<DrawerProjectsSectionProps> = ({
 
             {/* Scripts Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredScripts.map((script, index) => (
+              {filteredScripts.map((script, index) => script.hidden ? (
+                <div
+                  key={script.id}
+                  className={`group relative overflow-hidden border min-h-[22rem] transition-all duration-300 ${
+                    isDarkMode
+                      ? 'bg-[#1c1a18] border-[#E6DFD5]/15 hover:border-[#C81D11]'
+                      : 'bg-[#DDD5CB] border-[#181715]/20 hover:border-[#C81D11]'
+                  }`}
+                >
+                  {/* Blurred placeholder: shapes only, no project data in the DOM */}
+                  <div aria-hidden="true" className="absolute inset-0 p-6 flex flex-col gap-3 blur-md opacity-40 select-none pointer-events-none">
+                    <div className="h-3 w-1/4 bg-current" />
+                    <div className="h-7 w-3/4 bg-current mt-2" />
+                    <div className="h-3 w-full bg-current mt-4" />
+                    <div className="h-3 w-5/6 bg-current" />
+                    <div className="h-3 w-2/3 bg-current" />
+                    <div className="h-9 w-1/2 bg-[#C81D11] mt-auto" />
+                  </div>
+
+                  <div className="relative z-10 h-full flex flex-col items-center justify-center text-center gap-3 px-6 opacity-50 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100">
+                    <p className="text-xl font-poster uppercase font-black tracking-wide transition-colors duration-500 group-hover:text-[#C81D11] group-focus-within:text-[#C81D11]">
+                      Lungometraggio inedito
+                    </p>
+                    <p className="text-[10px] uppercase font-mono tracking-widest">
+                      Per maggiori info,{' '}
+                      <button
+                        onClick={() => onRequestScript('Lungometraggio inedito')}
+                        className="font-bold underline underline-offset-4 hover:text-[#C81D11] transition-colors"
+                      >
+                        contattami
+                      </button>
+                    </p>
+                  </div>
+                </div>
+              ) : (
                 <div
                   key={script.id}
                   className={`group border p-6 flex flex-col justify-between transition-all duration-300 ${
