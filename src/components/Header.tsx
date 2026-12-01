@@ -1,176 +1,89 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
-import { portfolioInfo } from '../data/portfolioData';
+import { navSections, portfolioInfo } from '../data/portfolioData';
 
 interface HeaderProps {
   activeSection: string;
-  setActiveSection: (section: string) => void;
+  onNavigate: (section: string) => void;
   isDarkMode: boolean;
   setIsDarkMode: (val: boolean) => void;
-  openDrawer: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({
-  activeSection,
-  setActiveSection,
-  isDarkMode,
-  setIsDarkMode,
-  openDrawer
-}) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const links = navSections.filter((s) => s.id !== 'hero' && s.id !== 'contatti');
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, isDarkMode, setIsDarkMode }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const navItems = [
-    { id: 'hero', label: 'Home' },
-    { id: 'lavori', label: 'Lavori' },
-    { id: 'cassetto', label: 'Progetti nel Cassetto' },
-    { id: 'galleria', label: 'Galleria' },
-    { id: 'bio', label: 'Biografia' },
-    { id: 'contatti', label: 'Contatti' }
-  ];
-
-  const handleNavClick = (id: string) => {
-    setActiveSection(id);
-    setMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+  const go = (id: string) => {
+    setMenuOpen(false);
+    onNavigate(id);
   };
 
   return (
-    <header
-      id="main-header"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? isDarkMode
-            ? 'bg-[#141312]/95 backdrop-blur-md border-b border-[#E6DFD5]/15 py-3.5 shadow-2xl'
-            : 'bg-[#E6DFD5]/95 backdrop-blur-md border-b border-[#181715]/20 py-3.5 shadow-sm'
-          : isDarkMode
-          ? 'bg-[#141312] border-b border-[#E6DFD5]/15 py-5'
-          : 'bg-[#E6DFD5] border-b border-[#181715]/20 py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 flex items-baseline justify-between">
-        
-        {/* Brand Name & Title */}
-        <button
-          onClick={() => handleNavClick('hero')}
-          className="group flex flex-col text-left focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C81D11]"
-        >
-          <h1 className={`text-xl sm:text-2xl font-poster uppercase tracking-wider font-extrabold transition-colors ${
-            isDarkMode ? 'text-[#E6DFD5] group-hover:text-[#C81D11]' : 'text-[#181715] group-hover:text-[#C81D11]'
-          }`}>
+    <header className="field-spot fixed top-0 inset-x-0 z-50 border-b-2 rule">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-[4.5rem] flex items-center justify-between gap-6">
+        <button onClick={() => go('hero')} className="flex items-center gap-3 shrink-0" aria-label="Samuel Ferla, torna all'inizio">
+          <span className="display text-[1.55rem] sm:text-[1.8rem] border-2 rule px-2.5 pt-1 pb-0.5 -rotate-[4deg] inline-block">
             {portfolioInfo.name}
-          </h1>
-          <p className={`text-[9px] uppercase tracking-widest mt-0.5 transition-colors font-mono ${
-            isDarkMode ? 'text-[#E6DFD5]/40' : 'text-[#181715]/50'
-          }`}>
-            Regista • Sceneggiatore • Scrittore • Story Editor
-          </p>
+          </span>
+          <span className="label italic text-[0.8rem] leading-tight -rotate-[4deg] hidden sm:block text-left">
+            Regista<br />Sceneggiatore
+          </span>
         </button>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-7 lg:gap-8 text-[12px] uppercase tracking-widest font-mono font-bold">
-          {navItems.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => handleNavClick(item.id)}
-                className={`transition-colors duration-200 ${
-                  isActive
-                    ? 'text-[#C81D11] font-bold underline underline-offset-8 decoration-[#C81D11]'
-                    : isDarkMode
-                    ? 'text-[#E6DFD5]/70 hover:text-[#C81D11]'
-                    : 'text-[#181715]/70 hover:text-[#C81D11]'
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
+        <nav aria-label="Sezioni" className="hidden xl:flex items-center gap-1">
+          {links.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => go(item.id)}
+              aria-pressed={activeSection === item.id}
+              aria-current={activeSection === item.id ? 'true' : undefined}
+              className="title-line"
+            >
+              {item.label}
+            </button>
+          ))}
         </nav>
 
-        {/* Right Utility Actions */}
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsDarkMode(!isDarkMode)}
-            title={isDarkMode ? "Modalità chiara (Carta)" : "Modalità scura (Inchiostro)"}
-            className={`p-2 border transition-all text-[10px] uppercase tracking-widest ${
-              isDarkMode
-                ? 'border-[#E6DFD5]/20 text-[#E6DFD5]/70 hover:text-[#C81D11] hover:border-[#C81D11]'
-                : 'border-[#181715]/20 text-[#181715]/70 hover:text-[#C81D11] hover:border-[#C81D11]'
-            }`}
+            aria-label={isDarkMode ? 'Passa al tema chiaro' : 'Passa al tema scuro'}
+            title={isDarkMode ? 'Tema chiaro' : 'Tema scuro'}
+            className="w-11 h-11 grid place-items-center border-2 rule hover:bg-[var(--btn-bg)] hover:text-[var(--btn-fg)] transition-colors"
           >
-            {isDarkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            {isDarkMode ? <Sun className="w-4 h-4" strokeWidth={2.25} /> : <Moon className="w-4 h-4" strokeWidth={2.25} />}
+          </button>
+
+          <button onClick={() => go('contatti')} className="slab hidden sm:inline-flex !min-h-11 !py-2">
+            <span>Contatti</span>
           </button>
 
           <button
-            onClick={openDrawer}
-            className={`hidden sm:inline-flex items-center gap-2 border px-4 py-2 text-[10px] uppercase tracking-widest transition-all font-mono ${
-              isDarkMode
-                ? 'bg-[#C81D11] border-[#C81D11] text-white hover:bg-[#A8170D]'
-                : 'bg-[#C81D11] border-[#C81D11] text-white hover:bg-[#181715] hover:border-[#181715]'
-            }`}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? 'Chiudi il menu' : 'Apri il menu'}
+            className="xl:hidden w-11 h-11 grid place-items-center border-2 rule"
           >
-            <span>Pitch &amp; Progetti</span>
-          </button>
-
-          {/* Mobile hamburger */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`md:hidden p-2 border transition-colors ${
-              isDarkMode ? 'border-[#E6DFD5]/20 text-[#E6DFD5]' : 'border-[#181715]/20 text-[#181715]'
-            }`}
-          >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Navigation */}
-      {mobileMenuOpen && (
-        <div
-          className={`md:hidden px-6 py-6 border-b transition-all ${
-            isDarkMode ? 'bg-[#1a1918] border-[#E6DFD5]/15' : 'bg-[#DDD5CB] border-[#181715]/20'
-          }`}
-        >
-          <div className="flex flex-col space-y-4 text-[11px] uppercase tracking-widest font-mono">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => handleNavClick(item.id)}
-                className={`text-left py-2 border-b transition-colors ${
-                  activeSection === item.id
-                    ? 'text-[#C81D11] border-[#C81D11] font-bold'
-                    : isDarkMode
-                    ? 'text-[#E6DFD5]/70 border-[#E6DFD5]/10 hover:text-[#C81D11]'
-                    : 'text-[#181715]/70 border-[#181715]/10 hover:text-[#C81D11]'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+      {menuOpen && (
+        <nav id="mobile-menu" aria-label="Sezioni" className="xl:hidden border-t-2 rule px-4 sm:px-8 pb-6 pt-2">
+          {navSections.filter((s) => s.id !== 'hero').map((item) => (
             <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openDrawer();
-              }}
-              className="mt-3 py-2.5 text-center text-[10px] uppercase tracking-widest bg-[#C81D11] text-white font-semibold transition-all hover:bg-[#181715]"
+              key={item.id}
+              onClick={() => go(item.id)}
+              aria-current={activeSection === item.id ? 'true' : undefined}
+              className={`display block w-full text-left text-4xl py-3 border-b rule ${activeSection === item.id ? 'text-accent' : ''}`}
             >
-              Vedi Progetti nel Cassetto →
+              <span className={activeSection === item.id ? 'underline decoration-4 underline-offset-8' : ''}>{item.label}</span>
             </button>
-          </div>
-        </div>
+          ))}
+        </nav>
       )}
     </header>
   );

@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { EditorialHero } from './components/EditorialHero';
 import { FilmographySection } from './components/FilmographySection';
+import { TrailerSection } from './components/TrailerSection';
+import { StreamingFeature } from './components/StreamingFeature';
 import { DrawerProjectsSection } from './components/DrawerProjectsSection';
 import { GallerySection } from './components/GallerySection';
 import { BioSection } from './components/BioSection';
@@ -13,98 +15,57 @@ import { ProjectModal } from './components/ProjectModal';
 import { TrailerModal } from './components/TrailerModal';
 import { LightboxModal } from './components/LightboxModal';
 import { Project, GalleryPhoto, DrawerScript } from './types';
-import { projectsData, galleryStills, drawerScriptsData } from './data/portfolioData';
+import { projectsData, galleryStills, drawerScriptsData, navSections } from './data/portfolioData';
+
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
   const [isDarkMode, setIsDarkMode] = useState(false);
 
-  // Modals state
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
-
-  const [isPitchViewerOpen, setIsPitchViewerOpen] = useState(false);
   const [selectedScript, setSelectedScript] = useState<DrawerScript | null>(null);
-
-  const [isSynopsisModalOpen, setIsSynopsisModalOpen] = useState(false);
   const [synopsisScript, setSynopsisScript] = useState<DrawerScript | null>(null);
-
-  const [isTrailerModalOpen, setIsTrailerModalOpen] = useState(false);
-  const [activeTrailer, setActiveTrailer] = useState<{ youtubeId: string; title: string }>({
-    youtubeId: 'aWCxB5Ne43I',
-    title: '6-1-5 A Girare'
-  });
+  const [activeTrailer, setActiveTrailer] = useState<{ youtubeId: string; title: string } | null>(null);
 
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [lightboxPhotos, setLightboxPhotos] = useState<GalleryPhoto[]>(galleryStills);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
-  const [contactSubject, setContactSubject] = useState<string>('');
+  const [contactSubject, setContactSubject] = useState('');
 
-  // Handle section scrolling observer
+  // Highlight the nav item of the section under the header.
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['hero', 'lavori', 'cassetto', 'galleria', 'bio', 'contatti'];
-      const scrollPosition = window.scrollY + 200;
-
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
-            break;
-          }
+      const y = window.scrollY + 200;
+      for (const { id } of navSections) {
+        const el = document.getElementById(id);
+        if (el && y >= el.offsetTop && y < el.offsetTop + el.offsetHeight) {
+          setActiveSection(id);
+          break;
         }
       }
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Update dark mode class on root body
   useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-      document.body.className = 'bg-[#141312] text-[#E6DFD5] antialiased selection:bg-[#C81D11] selection:text-white';
-    } else {
-      document.documentElement.classList.remove('dark');
-      document.body.className = 'bg-[#E6DFD5] text-[#181715] antialiased selection:bg-[#C81D11] selection:text-white';
-    }
+    document.documentElement.classList.toggle('dark', isDarkMode);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDarkMode ? '#0B0B0B' : '#F05A28');
   }, [isDarkMode]);
 
-  // Handlers
   const handleNavigate = (sectionId: string) => {
     setActiveSection(sectionId);
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleOpenProject = (project: Project) => {
-    setSelectedProject(project);
-    setIsProjectModalOpen(true);
-  };
+  const handlePlayTrailer = (youtubeId: string, title: string) => setActiveTrailer({ youtubeId, title });
 
-  const handlePlayTrailer = (youtubeId: string, title: string) => {
-    setActiveTrailer({ youtubeId, title });
-    setIsTrailerModalOpen(true);
-  };
+  const handleOpenPitchViewer = (scriptId: string) =>
+    setSelectedScript(drawerScriptsData.find((s) => s.id === scriptId) ?? null);
 
-  const handleOpenPitchViewer = (scriptId: string) => {
-    const script = drawerScriptsData.find(s => s.id === scriptId) ?? null;
-    setSelectedScript(script);
-    setIsPitchViewerOpen(true);
-  };
-
-  const handleOpenSynopsis = (scriptId: string) => {
-    const script = drawerScriptsData.find(s => s.id === scriptId) ?? null;
-    setSynopsisScript(script);
-    setIsSynopsisModalOpen(true);
-  };
+  const handleOpenSynopsis = (scriptId: string) =>
+    setSynopsisScript(drawerScriptsData.find((s) => s.id === scriptId) ?? null);
 
   const handleRequestScript = (scriptTitle: string) => {
     setContactSubject(scriptTitle);
@@ -118,123 +79,89 @@ export default function App() {
   };
 
   const handleOpenGalleryForProject = (projectName: string) => {
-    const projectPhotos = galleryStills.filter(p => p.project.toLowerCase().includes(projectName.toLowerCase()));
-    if (projectPhotos.length > 0) {
-      handleOpenLightbox(projectPhotos, 0);
-    } else {
-      handleOpenLightbox(galleryStills, 0);
-    }
+    const projectPhotos = galleryStills.filter((p) => p.project.toLowerCase().includes(projectName.toLowerCase()));
+    handleOpenLightbox(projectPhotos.length > 0 ? projectPhotos : galleryStills, 0);
   };
 
+  const p615 = projectsData.find((p) => p.id === '6-1-5-a-girare')!;
+  const primavera = projectsData.find((p) => p.id === 'primavera')!;
+
   return (
-    <div className="min-h-screen flex flex-col font-sans transition-colors duration-300">
-      
-      {/* Top Fixed Header */}
+    <div className="min-h-screen flex flex-col">
+      <a
+        href="#lavori"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:bg-ink focus:text-paper focus:px-4 focus:py-2 label"
+      >
+        Vai ai lavori
+      </a>
+
       <Header
         activeSection={activeSection}
-        setActiveSection={handleNavigate}
+        onNavigate={handleNavigate}
         isDarkMode={isDarkMode}
         setIsDarkMode={setIsDarkMode}
-        openDrawer={() => handleNavigate('cassetto')}
       />
 
-      {/* Main Content Sections */}
       <main className="flex-1">
-        {/* 1. Editorial Hero Showcase (inspired by visual reference) */}
         <EditorialHero
-          onNavigate={handleNavigate}
-          onOpenTrailer={() => handlePlayTrailer('aWCxB5Ne43I', '6-1-5 A Girare')}
-          onOpen615={() => {
-            const p615 = projectsData.find(p => p.id === '6-1-5-a-girare');
-            if (p615) handleOpenProject(p615);
-          }}
-          isDarkMode={isDarkMode}
+          project={p615}
+          onOpenTrailer={() => handlePlayTrailer(p615.youtubeId!, p615.title)}
+          onOpenProject={() => setSelectedProject(p615)}
         />
-
-        {/* 2. Selected Filmography & Works */}
-        <FilmographySection
-          onSelectProject={handleOpenProject}
-          onPlayTrailer={handlePlayTrailer}
-          isDarkMode={isDarkMode}
-        />
-
-        {/* 3. Special Feature Section: Progetti nel Cassetto (Trailers & Screenplays) */}
+        {primavera.streaming && (
+          <StreamingFeature
+            project={{ ...primavera, streaming: primavera.streaming }}
+            still="/p1.png"
+            stillAlt="Fotogramma di Primavera: una giovane donna sorride in una piccola stazione"
+            focal="72% 45%"
+            onOpenProject={() => setSelectedProject(primavera)}
+          />
+        )}
+        <FilmographySection onSelectProject={setSelectedProject} onPlayTrailer={handlePlayTrailer} />
+        <TrailerSection />
         <DrawerProjectsSection
           onOpenPitchViewer={handleOpenPitchViewer}
           onOpenSynopsis={handleOpenSynopsis}
-          onPlayTrailer={handlePlayTrailer}
           onRequestScript={handleRequestScript}
-          isDarkMode={isDarkMode}
         />
-
-        {/* 4. Film Stills & Photographic Diary */}
-        <GallerySection
-          onOpenLightbox={handleOpenLightbox}
-          isDarkMode={isDarkMode}
-        />
-
-        {/* 5. Biography, Education & Vision */}
-        <BioSection
-          onContactClick={() => handleNavigate('contatti')}
-          isDarkMode={isDarkMode}
-        />
-
-        {/* 6. Contact & Script Inquiries */}
-        <ContactSection
-          prefilledSubject={contactSubject}
-          isDarkMode={isDarkMode}
-        />
+        <GallerySection onOpenLightbox={handleOpenLightbox} />
+        <BioSection onContactClick={() => handleNavigate('contatti')} />
+        <ContactSection prefilledSubject={contactSubject} />
       </main>
 
-      {/* Footer */}
-      <Footer onNavigate={handleNavigate} isDarkMode={isDarkMode} />
+      <Footer onNavigate={handleNavigate} />
 
-      {/* MODALS */}
-      {/* Pitch Deck Viewer Modal */}
       <PitchViewerModal
-        isOpen={isPitchViewerOpen}
-        onClose={() => setIsPitchViewerOpen(false)}
         script={selectedScript}
-        isDarkMode={isDarkMode}
+        onClose={() => setSelectedScript(null)}
+        onRequestScript={(title) => {
+          setSelectedScript(null);
+          handleRequestScript(title);
+        }}
       />
-
-      {/* Script Synopsis Modal */}
       <SynopsisModal
-        isOpen={isSynopsisModalOpen}
-        onClose={() => setIsSynopsisModalOpen(false)}
         script={synopsisScript}
-        isDarkMode={isDarkMode}
+        onClose={() => setSynopsisScript(null)}
+        onRequestScript={(title) => {
+          setSynopsisScript(null);
+          handleRequestScript(title);
+        }}
       />
-
-      {/* Project Details Modal */}
       <ProjectModal
         project={selectedProject}
-        isOpen={isProjectModalOpen}
-        onClose={() => setIsProjectModalOpen(false)}
+        onClose={() => setSelectedProject(null)}
         onPlayTrailer={handlePlayTrailer}
         onOpenGallery={handleOpenGalleryForProject}
-        isDarkMode={isDarkMode}
       />
-
-      {/* Trailer Video Player Modal */}
-      <TrailerModal
-        isOpen={isTrailerModalOpen}
-        onClose={() => setIsTrailerModalOpen(false)}
-        youtubeId={activeTrailer.youtubeId}
-        title={activeTrailer.title}
-        isDarkMode={isDarkMode}
-      />
-
-      {/* Lightbox Stills Gallery Modal */}
+      <TrailerModal trailer={activeTrailer} onClose={() => setActiveTrailer(null)} />
       <LightboxModal
         isOpen={isLightboxOpen}
         onClose={() => setIsLightboxOpen(false)}
         photos={lightboxPhotos}
         currentIndex={lightboxIndex}
-        onPrev={() => setLightboxIndex((lightboxIndex - 1 + lightboxPhotos.length) % lightboxPhotos.length)}
-        onNext={() => setLightboxIndex((lightboxIndex + 1) % lightboxPhotos.length)}
+        onPrev={() => setLightboxIndex((i) => (i - 1 + lightboxPhotos.length) % lightboxPhotos.length)}
+        onNext={() => setLightboxIndex((i) => (i + 1) % lightboxPhotos.length)}
       />
-
     </div>
   );
 }

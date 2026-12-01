@@ -11,6 +11,7 @@ export interface ProjectLink {
 
 export interface Project {
   id: string;
+  spot: string;
   title: string;
   year: string;
   type: 'Cortometraggio' | 'Docufilm' | 'Programma TV' | 'Lungometraggio' | 'In Sviluppo';
@@ -18,12 +19,16 @@ export interface Project {
   category: 'produzione' | 'sviluppo' | 'collaborazione';
   image: string;
   backdrop?: string;
+  /** object-position of the photograph's subject, for crops. */
+  focal?: string;
   sinossi: string;
   logline?: string;
   meta: ProjectCredit[];
   links: ProjectLink[];
   trailerUrl?: string;
   youtubeId?: string;
+  /** Where the full film can be watched (streaming platform). */
+  streaming?: { platform: string; url: string };
   awards?: string[];
   galleryImages?: string[];
   featured?: boolean;
@@ -31,6 +36,7 @@ export interface Project {
 
 export interface DrawerScript {
   id: string;
+  spot: string;
   title: string;
   year: string;
   type: string;
@@ -43,11 +49,25 @@ export interface DrawerScript {
   genre: string[];
   pages?: number;
   pitchImages?: string[];
+  /** Titleless photograph cropped from the deck, used as the sleeve photo. */
+  cover?: string;
   trailerId?: string;
-  coverImage?: string;
   runtime?: string;
   scriptStage?: string;
   hidden?: boolean;
+}
+
+export interface Trailer {
+  projectId: string;
+  title: string;
+  year: string;
+  type: string;
+  youtubeId: string;
+  /** Facade still; must differ from the work's Lavori backdrop. */
+  still: string;
+  runtime: string;
+  aspectRatio: string;
+  synopsis: string;
 }
 
 export interface GalleryPhoto {

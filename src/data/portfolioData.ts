@@ -1,4 +1,14 @@
-import { Project, DrawerScript, BioEducation, GalleryPhoto } from '../types';
+import { Project, DrawerScript, BioEducation, GalleryPhoto, Trailer } from '../types';
+
+export const navSections = [
+  { id: 'hero', label: 'Home' },
+  { id: 'lavori', label: 'Lavori' },
+  { id: 'trailer', label: 'Trailer' },
+  { id: 'cassetto', label: 'Progetti nel Cassetto' },
+  { id: 'galleria', label: 'Galleria' },
+  { id: 'bio', label: 'Biografia' },
+  { id: 'contatti', label: 'Contatti' }
+];
 
 export const portfolioInfo = {
   name: "Samuel Ferla",
@@ -25,14 +35,16 @@ export const portfolioInfo = {
 export const projectsData: Project[] = [
   {
     id: "6-1-5-a-girare",
+    spot: "#F05A28",
     title: "6-1-5 A Girare",
     year: "2026",
     type: "Cortometraggio",
     role: "Regista e Sceneggiatore",
     category: "produzione",
     featured: true,
-    image: "/Poster_1.jpg",
-    backdrop: "/1.jpg",
+    image: "/web/Poster_1-1600.jpg", // web copy of /Poster_1.jpg (14.7 MB original kept)
+    backdrop: "/web/8-2000.jpg", // web copy of /8.jpg
+    focal: "55% 35%",
     sinossi: "Totò è un cliente affezionato di una sala scommesse, ma è emarginato e ignorato dagli habitué. Una vincita alle corse con la combinazione '6-1-5 a girare' lo trasforma nel 'Re della sala'. Quando la fortuna svanisce e diventa il 'Gatto nero', Totò farà di tutto per tornare al centro dell'attenzione.",
     logline: "Un solitario scommettitore sperimenta l'effimera ascesa e il crudele declino sociale all'interno di una sala scommesse di periferia.",
     trailerUrl: "https://youtu.be/aWCxB5Ne43I",
@@ -66,6 +78,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "primavera",
+    spot: "#F29BB2",
     title: "Primavera",
     year: "2026",
     type: "Cortometraggio",
@@ -73,8 +86,9 @@ export const projectsData: Project[] = [
     category: "produzione",
     featured: true,
     image: "/primavera.jpg",
-    backdrop: "/primavera.jpg",
-    sinossi: "Una giovane ragazza, Rosa, arriva in un piccolo paesino suscitando curiosità e attrazione da parte degli abitanti. Il via vai di persone nella sua abitazione mette in giro cattive voci e disprezzo da parte di alcuni paesani. Riuscirà Rosa a far valere la dignità del suo lavoro oltre le convenzioni sociali?",
+    backdrop: "/p1.png",
+    focal: "72% 45%",
+    sinossi: "L'arrivo della giovane Rosa in un piccolo paese suscita curiosità e attrazione. Quando iniziano a circolare maldicenze sul suo lavoro, la ragazza si ritrova a sfidare pregiudizi e convenzioni sociali per difendere la propria dignità e libertà.",
     meta: [
       { label: "Scritto e Diretto da", value: "Samuel Ferla" },
       { label: "Prodotto da", value: "Luisa Porrino per Fargo Entertainment" },
@@ -86,6 +100,7 @@ export const projectsData: Project[] = [
       { label: "Service Organizzativo", value: "Lucerna Entertainment" },
       { label: "Genere", value: "Drammatico / Cinema d'Autore" }
     ],
+    streaming: { platform: "WeShort", url: "https://weshort.com/collection?s=13316" },
     links: [
       { label: "FilmFreeway", url: "https://filmfreeway.com/SamuelFerla", isExternal: true }
     ],
@@ -95,6 +110,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "juventus-primo-amore",
+    spot: "#E9DCC0",
     title: "Juventus — Primo Amore",
     year: "2025",
     type: "Docufilm",
@@ -119,6 +135,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "all-ombra-del-cipresso",
+    spot: "#8DBF5A",
     title: "All'Ombra del Cipresso",
     year: "2026",
     type: "Docufilm",
@@ -126,6 +143,8 @@ export const projectsData: Project[] = [
     category: "sviluppo",
     featured: true,
     image: "/innesti.png",
+    backdrop: "/stills/all-ombra-del-cipresso/omc-01.png",
+    focal: "45% 50%",
     sinossi: "Ritratto di Amirhossein Yaghoobi. Un documentario che racconta con sensibilità cinematografica la storia di resilienza e passione di un giovane pittore iraniano che vive e crea in Italia, esplorando l'identità artistica tra esilio, pittura e memoria.",
     logline: "Il viaggio artistico e umano del pittore iraniano Amirhossein Yaghoobi nell'Italia contemporanea.",
     trailerUrl: "https://www.youtube.com/watch?v=ceVm-qHQ7uQ",
@@ -145,6 +164,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "cento-e-oltre-puccini",
+    spot: "#F2C230",
     title: "Cento e Oltre. Puccini e Noi",
     year: "2025",
     type: "Docufilm",
@@ -164,6 +184,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "viva-puccini",
+    spot: "#B9A3E3",
     title: "Viva Puccini",
     year: "2025",
     type: "Programma TV",
@@ -183,6 +204,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "tennis-and-friends",
+    spot: "#4FB3E0",
     title: "Tennis & Friends — La Prevenzione Scende in Campo",
     year: "2024",
     type: "Docufilm",
@@ -202,6 +224,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "super-g",
+    spot: "#E2412F",
     title: "Super G",
     year: "2022",
     type: "Cortometraggio",
@@ -226,6 +249,7 @@ export const projectsData: Project[] = [
 export const drawerScriptsData: DrawerScript[] = [
   {
     id: "notte-insonne",
+    spot: "#4FB3E0",
     title: "Notte Insonne",
     year: "2025",
     type: "Cortometraggio",
@@ -234,12 +258,14 @@ export const drawerScriptsData: DrawerScript[] = [
     genre: ["Drammatico"],
     logline: "Nella notte più buia della sua vita, Simone vaga per le strade della città.",
     sinossi: "Nella notte più buia della sua vita, Simone vaga per le strade della città. Incapace di varcare la soglia di casa per dare la notizia che cambierà per sempre le vite di sua moglie e suo figlio.",
+    cover: '/pitches/notte-insonne/cover.jpg',
     pitchImages: ['/pitches/notte-insonne/01.jpg','/pitches/notte-insonne/02.jpg','/pitches/notte-insonne/03.jpg','/pitches/notte-insonne/04.jpg','/pitches/notte-insonne/05.jpg','/pitches/notte-insonne/06.jpg','/pitches/notte-insonne/07.jpg','/pitches/notte-insonne/08.jpg','/pitches/notte-insonne/09.jpg']
   },
   {
     // Hidden card: keep only what the filters need, no project details.
     id: "lungometraggio-inedito",
     hidden: true,
+    spot: "#8A8680",
     title: "Lungometraggio inedito",
     year: "",
     type: "Lungometraggio",
@@ -251,6 +277,7 @@ export const drawerScriptsData: DrawerScript[] = [
   },
   {
     id: "luce-blu",
+    spot: "#6F9BE8",
     title: "Luce Blu",
     year: "2023",
     type: "Cortometraggio",
@@ -261,10 +288,12 @@ export const drawerScriptsData: DrawerScript[] = [
     genre: ["Drammatico"],
     logline: "Ogni persona che incontriamo sta combattendo una battaglia di cui non conosciamo nulla.",
     sinossi: "Ogni persona che incontriamo sta combattendo una battaglia di cui non conosciamo nulla.",
+    cover: '/pitches/luce-blu/cover.jpg',
     pitchImages: ['/pitches/luce-blu/01.jpg','/pitches/luce-blu/02.jpg','/pitches/luce-blu/03.jpg','/pitches/luce-blu/04.jpg','/pitches/luce-blu/05.jpg','/pitches/luce-blu/06.jpg','/pitches/luce-blu/07.jpg','/pitches/luce-blu/08.jpg']
   },
   {
     id: "do-ut-des",
+    spot: "#E9DCC0",
     title: "Do Ut Des",
     year: "2025",
     type: "Cortometraggio",
@@ -274,10 +303,12 @@ export const drawerScriptsData: DrawerScript[] = [
     genre: ["Drammatico"],
     logline: "La vigilia di Natale del 1942, nella Catania sotto occupazione, un quindicenne armato incontra un giovane soldato tedesco.",
     sinossi: "La vigilia di Natale del 1942, nella Catania sotto occupazione, un quindicenne armato incontra un giovane soldato tedesco che tiene in ostaggio la sua sorellina: incapaci di capirsi, i due si fronteggiano finché il ragazzo depone il fucile e offre il suo sacco di cibo come dono di pace, ma un gesto improvviso trasforma quel fragile incontro in una tragedia.",
+    cover: '/pitches/do-ut-des/cover.jpg',
     pitchImages: ['/pitches/do-ut-des/01.jpg','/pitches/do-ut-des/02.jpg','/pitches/do-ut-des/03.jpg','/pitches/do-ut-des/04.jpg','/pitches/do-ut-des/05.jpg','/pitches/do-ut-des/06.jpg','/pitches/do-ut-des/07.jpg']
   },
   {
     id: "gli-avvoltoi",
+    spot: "#F2C230",
     title: "Gli Avvoltoi",
     year: "2023",
     type: "Lungometraggio",
@@ -288,10 +319,12 @@ export const drawerScriptsData: DrawerScript[] = [
     genre: ["Comedy Crime"],
     logline: "Nel cuore di un intrigo criminale, una coppia di sicari professionisti è determinata ad abbandonare la vita di violenza.",
     sinossi: "Nel cuore di un intrigo criminale, una coppia di sicari professionisti è determinata ad abbandonare la vita di violenza. Tuttavia, il loro capo li persuade a compiere un ultimo lavoro: proteggere un imprenditore marsigliese incaricato di vendere una collezione di diamanti, ma qualcosa andrà storto.",
+    cover: '/pitches/gli-avvoltoi/cover.jpg',
     pitchImages: ['/pitches/gli-avvoltoi/01.jpg','/pitches/gli-avvoltoi/02.jpg','/pitches/gli-avvoltoi/03.jpg','/pitches/gli-avvoltoi/04.jpg','/pitches/gli-avvoltoi/05.jpg','/pitches/gli-avvoltoi/06.jpg']
   },
   {
     id: "whispers",
+    spot: "#8DBF5A",
     title: "Whispers",
     year: "2023",
     type: "Serie TV",
@@ -301,10 +334,12 @@ export const drawerScriptsData: DrawerScript[] = [
     genre: ["Thriller"],
     logline: "Dafne è una giovane hacker che collabora con una giornalista d'inchiesta per smascherare i reati di molestie.",
     sinossi: "Dafne è una giovane hacker che collabora con una giornalista d'inchiesta per smascherare i reati di molestie. L'incontro con gli Whispers, un gruppo anarchico di hacker, la coinvolgerà nella lotta contro un organizzazione di cyber criminali che minaccia il tessuto sociale del Paese.",
+    cover: '/pitches/whispers/cover.jpg',
     pitchImages: ['/pitches/whispers/01.jpg','/pitches/whispers/02.jpg','/pitches/whispers/03.jpg','/pitches/whispers/04.jpg','/pitches/whispers/05.jpg','/pitches/whispers/06.jpg','/pitches/whispers/07.jpg','/pitches/whispers/08.jpg','/pitches/whispers/09.jpg','/pitches/whispers/10.jpg','/pitches/whispers/11.jpg']
   },
   {
     id: "il-puparo",
+    spot: "#B9A3E3",
     title: "Il Puparo",
     year: "2023",
     type: "Film di Animazione",
@@ -316,6 +351,7 @@ export const drawerScriptsData: DrawerScript[] = [
   },
   {
     id: "autunno",
+    spot: "#E8893A",
     title: "Autunno",
     year: "2023",
     type: "Cortometraggio",
@@ -328,12 +364,6 @@ export const drawerScriptsData: DrawerScript[] = [
 ];
 
 export const galleryStills: GalleryPhoto[] = [
-  {
-    id: "615-poster",
-    url: "/Poster_1.jpg",
-    project: "6-1-5 A Girare",
-    year: "2026"
-  },
   {
     id: "615-1",
     url: "/1.jpg",
@@ -359,24 +389,6 @@ export const galleryStills: GalleryPhoto[] = [
     year: "2026"
   },
   {
-    id: "615-5",
-    url: "/5.jpg",
-    project: "6-1-5 A Girare",
-    year: "2026"
-  },
-  {
-    id: "615-6",
-    url: "/6.jpg",
-    project: "6-1-5 A Girare",
-    year: "2026"
-  },
-  {
-    id: "615-7",
-    url: "/7.jpg",
-    project: "6-1-5 A Girare",
-    year: "2026"
-  },
-  {
     id: "615-8",
     url: "/8.jpg",
     project: "6-1-5 A Girare",
@@ -389,18 +401,6 @@ export const galleryStills: GalleryPhoto[] = [
     year: "2026"
   },
   {
-    id: "prim-poster",
-    url: "/primavera.jpg",
-    project: "Primavera",
-    year: "2026"
-  },
-  {
-    id: "prim-title",
-    url: "/p3.png",
-    project: "Primavera",
-    year: "2026"
-  },
-  {
     id: "prim-stazione",
     url: "/p1.png",
     project: "Primavera",
@@ -409,6 +409,12 @@ export const galleryStills: GalleryPhoto[] = [
   {
     id: "prim-carruggio",
     url: "/p4.png",
+    project: "Primavera",
+    year: "2026"
+  },
+  {
+    id: "prim-title",
+    url: "/p3.png",
     project: "Primavera",
     year: "2026"
   },
@@ -427,6 +433,12 @@ export const galleryStills: GalleryPhoto[] = [
   {
     id: "prim-parroco",
     url: "/p6.png",
+    project: "Primavera",
+    year: "2026"
+  },
+  {
+    id: "prim-poster",
+    url: "/primavera.jpg",
     project: "Primavera",
     year: "2026"
   },
@@ -524,3 +536,43 @@ export const bioEducationData: BioEducation[] = [
     details: "Diritto d'autore, accordi di opzione e cessione diritti, co-produzioni internazionali e contrattualistica con broadcaster e piattaforme."
   }
 ];
+
+export const trailersData: Trailer[] = [
+  {
+    projectId: "6-1-5-a-girare",
+    title: "6-1-5 A Girare",
+    year: "2026",
+    type: "Cortometraggio",
+    youtubeId: "aWCxB5Ne43I",
+    still: "/web/4-2000.jpg", // web copy of /4.jpg
+    runtime: "Trailer Ufficiale • 1m 45s",
+    aspectRatio: "2.39:1 Cinemascope",
+    synopsis: "La parabola tragicomica di un solitario che tocca con mano l'idolatria e l'emarginazione nella periferia romana."
+  },
+  {
+    projectId: "all-ombra-del-cipresso",
+    title: "All'Ombra del Cipresso",
+    year: "2026",
+    type: "Docufilm",
+    youtubeId: "ceVm-qHQ7uQ",
+    still: "/stills/all-ombra-del-cipresso/omc-07.png",
+    runtime: "Teaser Trailer • 1m 20s",
+    aspectRatio: "1.85:1 Flat",
+    synopsis: "Un documentario Onirika Production che indaga il legame indissolubile tra identità, memoria e pittura ad olio."
+  },
+  {
+    projectId: "super-g",
+    title: "Super G",
+    year: "2022",
+    type: "Cortometraggio",
+    youtubeId: "gnkwh0DjhVM",
+    still: "/super_g.jpg",
+    runtime: "Film Integrale • 12m",
+    aspectRatio: "2.39:1 Anamorphic",
+    synopsis: "Saggio di diploma Accademia Griffith. Un coming of age intriso di tenerezza e suspense domestica."
+  }
+];
+
+/** Spot colour of a work, by id or by title (gallery stills reference titles). */
+export const spotOf = (idOrTitle: string) =>
+  projectsData.find((p) => p.id === idOrTitle || p.title === idOrTitle)?.spot ?? '#F05A28';

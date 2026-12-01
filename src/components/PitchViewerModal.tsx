@@ -1,163 +1,67 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { DrawerScript } from '../types';
+import { Modal } from './Modal';
 
 interface PitchViewerModalProps {
-  isOpen: boolean;
-  onClose: () => void;
   script: DrawerScript | null;
-  isDarkMode: boolean;
+  onClose: () => void;
+  onRequestScript: (title: string) => void;
 }
 
-export const PitchViewerModal: React.FC<PitchViewerModalProps> = ({
-  isOpen,
-  onClose,
-  script,
-  isDarkMode
-}) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
+export const PitchViewerModal: React.FC<PitchViewerModalProps> = ({ script, onClose, onRequestScript }) => {
+  const [index, setIndex] = useState(0);
   const images = script?.pitchImages ?? [];
   const total = images.length;
 
-  const prev = useCallback(() => {
-    setCurrentIndex((i) => (i - 1 + total) % total);
-  }, [total]);
+  useEffect(() => setIndex(0), [script?.id]);
+  const prev = useCallback(() => setIndex((i) => (i - 1 + total) % total), [total]);
+  const next = useCallback(() => setIndex((i) => (i + 1) % total), [total]);
 
-  const next = useCallback(() => {
-    setCurrentIndex((i) => (i + 1) % total);
-  }, [total]);
-
-  // Reset index when opening a different script
-  useEffect(() => {
-    setCurrentIndex(0);
-  }, [script?.id]);
-
-  // Keyboard navigation
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowRight' && total > 1) next();
-      if (e.key === 'ArrowLeft' && total > 1) prev();
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [isOpen, next, prev, onClose, total]);
-
-  // Lock body scroll
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
-  }, [isOpen]);
-
-  if (!isOpen || !script) return null;
+  if (!script || total === 0) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col" style={{ background: 'rgba(0,0,0,0.97)' }}>
-
-      {/* Top Bar */}
-      <div className={`flex items-center justify-between px-6 py-4 border-b flex-shrink-0 ${
-        isDarkMode ? 'border-white/10' : 'border-white/10'
-      }`}>
+    <Modal label={`Pitch di ${script.title}`} onClose={onClose} onPrev={prev} onNext={next} spot={script.spot} stage>
+      <div className="flex flex-wrap items-end justify-between gap-4 px-4 sm:px-8 pt-5 pb-4 pr-20 border-b-2 border-[var(--spot)]">
         <div>
-          <h2 className="text-white font-poster font-black uppercase tracking-wide text-lg leading-tight">
-            {script.title}
-          </h2>
-          <p className="text-[10px] font-mono uppercase tracking-widest text-[#C81D11] font-bold mt-0.5">
-            {script.year} • {script.type} • Pitch Deck
-          </p>
+          <p className="display text-4xl sm:text-5xl text-accent leading-none">{script.title}</p>
+          <p className="label text-sm text-muted mt-2">{script.year} · {script.type} · Pitch deck</p>
         </div>
+        <div className="flex items-center gap-5">
+          <span className="label text-base tabular-nums">{index + 1} / {total}</span>
+          <button onClick={() => onRequestScript(script.title)} className="slab !min-h-11 !py-2"><span>Opziona il progetto</span></button>
+        </div>
+      </div>
 
-        <div className="flex items-center gap-4">
-          {total > 0 && (
-            <span className="text-white/50 text-xs font-mono uppercase tracking-widest">
-              {currentIndex + 1} / {total}
-            </span>
-          )}
+      <div className="flex-1 relative flex items-center justify-center px-14 sm:px-20 py-6 min-h-0">
+        <button onClick={prev} aria-label="Slide precedente" className="absolute left-2 sm:left-5 w-11 h-11 grid place-items-center border-2 rule hover:bg-[var(--spot)] hover:text-ink hover:border-[var(--spot)]">
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <img
+          key={images[index]}
+          src={images[index]}
+          alt={`${script.title}, slide ${index + 1} di ${total}`}
+          className="max-h-[calc(100svh-15rem)] max-w-full object-contain select-none"
+          draggable={false}
+        />
+        <button onClick={next} aria-label="Slide successiva" className="absolute right-2 sm:right-5 w-11 h-11 grid place-items-center border-2 rule hover:bg-[var(--spot)] hover:text-ink hover:border-[var(--spot)]">
+          <ChevronRight className="w-6 h-6" />
+        </button>
+      </div>
+
+      <div className="flex gap-2 px-4 sm:px-8 py-3 border-t-2 border-[var(--spot)] overflow-x-auto">
+        {images.map((src, i) => (
           <button
-            onClick={onClose}
-            className="text-white/60 hover:text-white transition-colors p-1"
+            key={src}
+            onClick={() => setIndex(i)}
+            aria-label={`Vai alla slide ${i + 1}`}
+            aria-current={i === index ? 'true' : undefined}
+            className={`shrink-0 w-20 h-12 border-2 transition-opacity ${i === index ? 'border-[var(--spot)]' : 'border-transparent opacity-45 hover:opacity-80'}`}
           >
-            <X className="w-5 h-5" />
+            <img src={src} alt="" className="w-full h-full object-cover" loading="lazy" />
           </button>
-        </div>
+        ))}
       </div>
-
-      {/* Main Content */}
-      <div className="flex-1 flex items-center justify-center relative overflow-hidden px-4 py-4">
-
-        {total === 0 ? (
-          /* No images yet */
-          <div className="text-center">
-            <p className="text-white/30 text-sm font-mono uppercase tracking-widest mb-2">
-              Pitch deck non ancora disponibile
-            </p>
-            <p className="text-white/20 text-xs font-mono">
-              Carica le immagini in{' '}
-              <code className="text-white/40">public/pitches/{script.id}/</code>
-            </p>
-          </div>
-        ) : (
-          <>
-            {/* Prev Arrow */}
-            {total > 1 && (
-              <button
-                onClick={prev}
-                className="absolute left-4 z-10 p-2 text-white/50 hover:text-white transition-colors"
-              >
-                <ChevronLeft className="w-8 h-8" />
-              </button>
-            )}
-
-            {/* Image */}
-            <img
-              key={images[currentIndex]}
-              src={images[currentIndex]}
-              alt={`${script.title} — Slide ${currentIndex + 1}`}
-              className="max-h-full max-w-full object-contain select-none"
-              draggable={false}
-            />
-
-            {/* Next Arrow */}
-            {total > 1 && (
-              <button
-                onClick={next}
-                className="absolute right-4 z-10 p-2 text-white/50 hover:text-white transition-colors"
-              >
-                <ChevronRight className="w-8 h-8" />
-              </button>
-            )}
-          </>
-        )}
-      </div>
-
-      {/* Bottom Thumbnail Strip */}
-      {total > 1 && (
-        <div className="flex-shrink-0 flex items-center justify-center gap-2 px-6 py-3 border-t border-white/10 overflow-x-auto">
-          {images.map((src, idx) => (
-            <button
-              key={idx}
-              onClick={() => setCurrentIndex(idx)}
-              className={`flex-shrink-0 w-14 h-10 border-2 overflow-hidden transition-all ${
-                idx === currentIndex
-                  ? 'border-[#C81D11] opacity-100'
-                  : 'border-white/20 opacity-40 hover:opacity-70'
-              }`}
-            >
-              <img
-                src={src}
-                alt={`Slide ${idx + 1}`}
-                className="w-full h-full object-cover"
-              />
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+    </Modal>
   );
 };
