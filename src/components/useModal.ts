@@ -1,4 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+
+// Shared across every open modal: modals can stack (a trailer opened from a scheda),
+// so the scroll lock is counted and keys go only to the topmost modal.
+const stack: object[] = [];
 
 /** Escape to close, arrow keys (optional), and body scroll lock while a modal is open. */
 export function useModal(
@@ -6,21 +10,29 @@ export function useModal(
   onClose: () => void,
   keys: { onPrev?: () => void; onNext?: () => void } = {}
 ) {
-  const { onPrev, onNext } = keys;
+  // Latest handlers without re-running the lock effect on every parent render.
+  const handlers = useRef({ onClose, ...keys });
+  handlers.current = { onClose, ...keys };
 
   useEffect(() => {
     if (!isOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowLeft') onPrev?.();
-      if (e.key === 'ArrowRight') onNext?.();
-    };
-    const prevOverflow = document.body.style.overflow;
+    const me = {};
+    stack.push(me);
     document.body.style.overflow = 'hidden';
+
+    const onKey = (e: KeyboardEvent) => {
+      if (stack[stack.length - 1] !== me) return;
+      const h = handlers.current;
+      if (e.key === 'Escape') h.onClose();
+      if (e.key === 'ArrowLeft') h.onPrev?.();
+      if (e.key === 'ArrowRight') h.onNext?.();
+    };
     window.addEventListener('keydown', onKey);
+
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
+      stack.splice(stack.indexOf(me), 1);
+      if (stack.length === 0) document.body.style.overflow = '';
     };
-  }, [isOpen, onClose, onPrev, onNext]);
+  }, [isOpen]);
 }
